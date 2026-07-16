@@ -5,6 +5,7 @@ use App\Livewire\Products\ProductForm;
 use App\Livewire\Products\ProductIndex;
 use App\Livewire\Roles\RoleForm;
 use App\Livewire\Roles\RoleIndex;
+use App\Livewire\Tenants\TenantDetail;
 use App\Livewire\Tenants\TenantForm;
 use App\Livewire\Tenants\TenantIndex;
 use App\Livewire\Users\UserForm;
@@ -83,6 +84,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('tenants/{tenant}/edit', TenantForm::class)
         ->middleware('can:tenants.manage')
         ->name('tenants.edit');
+    Route::get('tenants/{tenant}', TenantDetail::class)
+        ->middleware('can:tenants.manage')
+        ->name('tenants.show');
 });
 
 require __DIR__.'/auth.php';

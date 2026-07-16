@@ -11,6 +11,7 @@
 @endphp
 
 <aside class="flex flex-col w-64 h-screen bg-gray-900 text-white fixed lg:sticky top-0 z-40 transition-transform duration-300"
+       x-cloak
        x-show="sidebarOpen"
        x-transition:enter="transition ease-out duration-300"
        x-transition:enter-start="-translate-x-full"

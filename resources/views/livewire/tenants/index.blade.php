@@ -43,7 +43,11 @@
             <tbody class="divide-y divide-gray-200">
                 @forelse($tenants as $tenant)
                 <tr class="hover:bg-gray-50">
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $tenant->name }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        <a href="{{ route('tenants.show', $tenant) }}" wire:navigate class="text-indigo-600 hover:text-indigo-900">
+                            {{ $tenant->name }}
+                        </a>
+                    </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tenant->slug }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tenant->users_count }}</td>
                     <td class="px-6 py-4 whitespace-nowrap">
@@ -59,6 +63,8 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tenant->created_at->format('d M Y') }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+                        <a href="{{ route('tenants.show', $tenant) }}" wire:navigate
+                           class="text-gray-600 hover:text-gray-900 font-medium mr-3">Detail</a>
                         <a href="{{ route('tenants.edit', $tenant) }}" wire:navigate
                            class="text-indigo-600 hover:text-indigo-900 font-medium">Edit</a>
                     </td>
@@ -95,7 +101,9 @@
                 <span>{{ $tenant->users_count }} user</span>
                 <span>{{ $tenant->created_at->format('d M Y') }}</span>
             </div>
-            <div class="mt-3 pt-3 border-t border-gray-100">
+            <div class="mt-3 pt-3 border-t border-gray-100 flex gap-3">
+                <a href="{{ route('tenants.show', $tenant) }}" wire:navigate
+                   class="text-gray-600 hover:text-gray-900 text-sm font-medium">Detail</a>
                 <a href="{{ route('tenants.edit', $tenant) }}" wire:navigate
                    class="text-indigo-600 hover:text-indigo-900 text-sm font-medium">Edit</a>
             </div>
