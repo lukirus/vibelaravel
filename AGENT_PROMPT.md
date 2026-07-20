@@ -195,6 +195,8 @@ Split-screen layout: **kiri** — dark panel dengan SVG illustration dashboard +
 - Main content area dengan status/error alerts
 - Mobile: sidebar off-canvas dengan backdrop overlay
 
+> ⚠️ **Jangan import `alpinejs` manual di `resources/js/`.** Livewire 3 sudah bundle & start Alpine sendiri (auto-injected, tanpa perlu `@livewireStyles`/`@livewireScripts`). Import + `Alpine.start()` manual di `bootstrap.js` menyebabkan "Detected multiple instances of Alpine running" — instance kedua bisa merebut binding DOM duluan sehingga `wire:click`/`wire:model` gagal terpasang (klik tombol tidak memicu request apa pun, termasuk pernah membuat tombol Export Excel di Products diam total). `resources/js/bootstrap.js` sudah dihapus karena tidak diperlukan.
+
 ---
 
 ## 10. Keamanan — Status Implementasi
@@ -381,7 +383,11 @@ Gunakan modul **Products** sebagai blueprint:
 6. **Views** — `resources/views/livewire/invoices/index.blade.php` + `form.blade.php`
 7. **Routes** — daftarkan di `web.php` dengan middleware `auth` + `can:invoices.xxx`
 8. **Menu** — tambahkan entry di `MenuSeeder`
-9. **Export (opsional)** — buat class di `app/Exports/`
+9. **Export (opsional)** — pola export Excel, ikuti `ProductsExport` sebagai template:
+   - `app/Exports/{Modul}Export.php` — implement `FromQuery, WithHeadings, WithMapping, ShouldAutoSize, WithStyles`; constructor menerima filter aktif (search/kategori/status dll), method `query()` re-apply filter yang sama seperti di Livewire index, `logExport()` untuk audit log
+   - Route `GET {modul}/export` di `web.php` (didaftarkan **sebelum** route `{modul}/{id}` bila ada potensi konflik path) — cek `can:{modul}.export`, instantiate export class dari `request()` query params, panggil `logExport()`, return `Excel::download($export, "{modul}_export_" . now()->format('Ymd_His') . '.xlsx')`
+   - Di Livewire `{Modul}Index`, method `exportExcel()` — cek permission, lalu `$this->redirect(route('{modul}.export') . '?' . http_build_query([...filter aktif...]), navigate: false)` — **wajib `navigate: false`**, karena `navigate: true` membuat Livewire fetch URL via SPA (akan gagal untuk response binary/file)
+   - Tombol di Blade: `<button wire:click="exportExcel">` di dalam `@can('{modul}.export')`
 10. **Test** — buat `tests/Feature/InvoiceTest.php`
 
 ---
