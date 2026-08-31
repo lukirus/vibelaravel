@@ -30,11 +30,20 @@ class MenuSeeder extends Seeder
             ],
             [
                 'parent_id' => null,
+                'label' => 'News',
+                'route_name' => 'news.index',
+                'icon' => 'heroicon-o-newspaper',
+                'permission_name' => 'news.view',
+                'order' => 3,
+                'is_active' => true,
+            ],
+            [
+                'parent_id' => null,
                 'label' => 'Pengguna',
                 'route_name' => 'users.index',
                 'icon' => 'heroicon-o-users',
                 'permission_name' => 'users.view',
-                'order' => 3,
+                'order' => 4,
                 'is_active' => true,
             ],
             [
@@ -43,7 +52,7 @@ class MenuSeeder extends Seeder
                 'route_name' => 'roles.index',
                 'icon' => 'heroicon-o-shield-check',
                 'permission_name' => 'roles.view',
-                'order' => 4,
+                'order' => 5,
                 'is_active' => true,
             ],
             [
@@ -52,13 +61,13 @@ class MenuSeeder extends Seeder
                 'route_name' => 'tenants.index',
                 'icon' => 'heroicon-o-building-office-2',
                 'permission_name' => 'tenants.manage',
-                'order' => 5,
+                'order' => 6,
                 'is_active' => true,
             ],
         ];
 
         foreach ($menus as $menu) {
-            Menu::create($menu);
+            Menu::firstOrCreate(['route_name' => $menu['route_name']], $menu);
         }
     }
 }

@@ -1,15 +1,11 @@
-<x-app-layout>
-    <x-slot name="header">
-        Dashboard
-    </x-slot>
-
+<div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <!-- Stats Cards -->
         <div class="bg-white rounded-lg shadow-sm p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-500">Total Produk</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ \App\Models\Product::count() }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ $productCount }}</p>
                 </div>
                 <div class="p-3 bg-indigo-100 rounded-lg">
                     <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -23,7 +19,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-500">Total Pengguna</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ \App\Models\User::count() }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ $userCount }}</p>
                 </div>
                 <div class="p-3 bg-green-100 rounded-lg">
                     <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -37,7 +33,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-500">Tenant</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ \App\Models\Tenant::count() }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ $tenantCount }}</p>
                 </div>
                 <div class="p-3 bg-purple-100 rounded-lg">
                     <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,7 +47,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-gray-500">Role</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ \Spatie\Permission\Models\Role::count() }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ $roleCount }}</p>
                 </div>
                 <div class="p-3 bg-yellow-100 rounded-lg">
                     <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,6 +55,31 @@
                     </svg>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500">Berita Bulan Ini</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ $newsThisMonth }}</p>
+                </div>
+                <div class="p-3 bg-blue-100 rounded-lg">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v10a2 2 0 01-2 2z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8M8 16h5"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm p-6 lg:col-span-2"
+             x-data="newsChart(@js($newsPerMonth))"
+             x-init="init($el.querySelector('canvas'))"
+        >
+            <h3 class="text-sm font-medium text-gray-500 mb-4">Grafik Berita Diupload per Bulan ({{ $currentYear }})</h3>
+            <canvas height="90"></canvas>
         </div>
     </div>
 
@@ -74,4 +95,4 @@
             @endif
         </p>
     </div>
-</x-app-layout>
+</div>

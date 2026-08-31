@@ -1,6 +1,9 @@
 <?php
 
 use App\Exports\ProductsExport;
+use App\Livewire\Dashboard;
+use App\Livewire\News\NewsForm;
+use App\Livewire\News\NewsIndex;
 use App\Livewire\Products\ProductForm;
 use App\Livewire\Products\ProductIndex;
 use App\Livewire\Roles\RoleForm;
@@ -19,7 +22,7 @@ Route::view('/', 'welcome');
 // Authenticated & verified routes
 Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', Dashboard::class)->name('dashboard');
 
     // Profile
     Route::view('profile', 'profile')->name('profile');
@@ -51,6 +54,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
             'products_export_' . now()->format('Ymd_His') . '.xlsx'
         );
     })->middleware('can:products.export')->name('products.export');
+
+    // News
+    Route::get('news', NewsIndex::class)
+        ->middleware('can:news.view')
+        ->name('news.index');
+    Route::get('news/create', NewsForm::class)
+        ->middleware('can:news.create')
+        ->name('news.create');
+    Route::get('news/{news}/edit', NewsForm::class)
+        ->middleware('can:news.edit')
+        ->name('news.edit');
 
     // User Management
     Route::get('users', UserIndex::class)

@@ -21,6 +21,11 @@ class RolePermissionSeeder extends Seeder
             'products.edit',
             'products.delete',
             'products.export',
+            // News
+            'news.view',
+            'news.create',
+            'news.edit',
+            'news.delete',
             // Users
             'users.view',
             'users.create',
@@ -38,7 +43,7 @@ class RolePermissionSeeder extends Seeder
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+            Permission::firstOrCreate(['name' => $permission]);
         }
 
         // Create default roles (global, tenant_id = null)
@@ -49,6 +54,7 @@ class RolePermissionSeeder extends Seeder
         $tenantAdmin->givePermissionTo([
             'dashboard.view',
             'products.view', 'products.create', 'products.edit', 'products.delete', 'products.export',
+            'news.view', 'news.create', 'news.edit', 'news.delete',
             'users.view', 'users.create', 'users.edit', 'users.delete',
             'roles.view', 'roles.create', 'roles.edit', 'roles.delete',
         ]);
@@ -57,12 +63,14 @@ class RolePermissionSeeder extends Seeder
         $manager->givePermissionTo([
             'dashboard.view',
             'products.view', 'products.create', 'products.edit', 'products.export',
+            'news.view', 'news.create', 'news.edit',
         ]);
 
         $staff = Role::create(['name' => 'staff', 'tenant_id' => null]);
         $staff->givePermissionTo([
             'dashboard.view',
             'products.view', 'products.create',
+            'news.view',
         ]);
     }
 }
